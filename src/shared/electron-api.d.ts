@@ -21,6 +21,15 @@ declare global {
     // leave `printerName` unset when calling print() to use the OS default.
     copies?: number;
     landscape?: boolean;
+    pageSize?: "A3" | "A4" | "A5" | "Legal" | "Letter" | "Tabloid";
+    scaleFactor?: number;
+    margins?: {
+      marginType?: "default" | "none" | "printableArea" | "custom";
+      top?: number;
+      bottom?: number;
+      left?: number;
+      right?: number;
+    };
   }
 
   interface PrinterInfo {

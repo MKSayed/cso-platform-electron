@@ -2,7 +2,7 @@ node_modules/
 out/
 release/
 .DS_Store
-
+.idea
 # local-mode content is dropped in at build time, not committed
 resources/web-app/*
 !resources/web-app/README.md

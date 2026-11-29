@@ -17,13 +17,16 @@ function decodePdf(base64PDFDocument: string): Buffer {
 }
 
 function printWindowContents(
-  win: BrowserWindow,
-  options: ElectronPrintOptions,
+    win: BrowserWindow,
+    options: ElectronPrintOptions,
 ): Promise<PrintResult> {
   const printOptions: Electron.WebContentsPrintOptions = {
     silent: options.silent ?? true,
     copies: options.copies ?? 1,
     landscape: options.landscape ?? false,
+    pageSize: options.pageSize,
+    margins: options.margins,
+    scaleFactor: options.scaleFactor,
   };
 
   const printerName = options.printerName?.trim();
@@ -34,9 +37,9 @@ function printWindowContents(
   return new Promise((resolve) => {
     win.webContents.print(printOptions, (success, failureReason) => {
       resolve(
-        success
-          ? { success: true }
-          : { success: false, error: failureReason },
+          success
+              ? { success: true }
+              : { success: false, error: failureReason },
       );
     });
   });
@@ -105,16 +108,32 @@ function waitForPdfReady(win: BrowserWindow): Promise<void> {
  */
 export function registerPrintHandler(): void {
   ipcMain.handle(
-    IpcChannels.PRINT_CURRENT_WINDOW,
-    async (event, options: ElectronPrintOptions = {}): Promise<PrintResult> => {
-      const win = BrowserWindow.fromWebContents(event.sender);
-      if (!win) return { success: false, error: "No window for this request" };
+      IpcChannels.PRINT_CURRENT_WINDOW,
+      async (event, options: ElectronPrintOptions = {}): Promise<PrintResult> => {
+        const win = BrowserWindow.fromWebContents(event.sender);
+        if (!win) return { success: false, error: "No window for this request" };
 
-      return printWindowContents(win, {
-        ...options,
-        silent: options.silent ?? false,
-      });
-    },
+        return new Promise((resolve) => {
+          win.webContents.print(
+              {
+                silent: options.silent ?? false,
+                deviceName: options.printerName,
+                copies: options.copies ?? 1,
+                landscape: options.landscape ?? false,
+                pageSize: options.pageSize,
+                margins: options.margins,
+                scaleFactor: options.scaleFactor,
+              },
+              (success, failureReason) => {
+                resolve(
+                    success
+                        ? { success: true }
+                        : { success: false, error: failureReason },
+                );
+              },
+          );
+        });
+      },
   );
 
   ipcMain.handle(

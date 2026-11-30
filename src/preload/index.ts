@@ -24,7 +24,7 @@ async function exposeElectronApi(): Promise<void> {
     ...updateApi,
   };
 
-  contextBridge.exposeInMainWorld('electronAPI', electronAPI);
+  contextBridge.exposeInMainWorld('electron', electronAPI);
 }
 
 void exposeElectronApi();

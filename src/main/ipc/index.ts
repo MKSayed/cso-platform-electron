@@ -1,5 +1,5 @@
 import { registerAppInfoHandler } from './app-info.handler';
-import { registerConfigHandler } from './config';
+import { registerConfigHandler } from './settings';
 import { registerPrintHandler } from './print.handler';
 import { registerUpdateHandler } from './update.handler';
 

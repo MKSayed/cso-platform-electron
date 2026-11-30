@@ -22,7 +22,7 @@ src/
     ipc/
       index.ts            registerAllIpcHandlers() — the one place that wires up every handler
       print.handler.ts     current-window/PDF printing and printer discovery
-      config.ts            exposes .env settings as a string map
+      config.ts            exposes .settings settings as a string map
       app-info.handler.ts  ipcMain.handle(APP_GET_VERSION / APP_GET_PLATFORM, ...)
       update.handler.ts    ipcMain.handle(UPDATE_CHECK, ...)
 
@@ -55,7 +55,7 @@ events. Copy `src/shared/electron-api.d.ts` into your renderer project for types
 - `print(options?)` prints the current window.
 - `printPdfString({ base64PDFDocument, options? })` prints a base64-encoded PDF.
 - `getPrinters()` lists the available printers.
-- `settings` contains the key/value pairs loaded from `.env` in the working
+- `settings` contains the key/value pairs loaded from `.settings` in the working
   directory. Values stay strings, missing keys are `undefined`, and a missing
   file produces an empty object. Define any project-specific settings and
   value conversions in your application.

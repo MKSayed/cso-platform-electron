@@ -48,8 +48,8 @@ declare global {
     options?: ElectronPrintOptions;
   }
 
-  /** Values loaded from .env. Missing keys are undefined; values stay strings. */
-  type ElectronSettings = Record<string, string | undefined>;
+  /** Values loaded from .settings. Missing keys are undefined; values stay strings. */
+  type PersistentSettings = Record<string, string | undefined>;
 
   interface UpdateStatus {
     status:
@@ -68,7 +68,7 @@ declare global {
     isElectron: true;
     platform: "win32" | "darwin" | "linux";
     appVersion: string;
-    settings: ElectronSettings;
+    settings: PersistentSettings;
 
     print: (options?: ElectronPrintOptions) => Promise<PrintResult>;
 
@@ -83,6 +83,8 @@ declare global {
 
   interface Window {
     /** Undefined in a plain browser tab — always guard with `window.electronAPI?.` */
-    electronAPI?: ElectronAPI;
+    electron?: ElectronAPI;
   }
 }
+
+

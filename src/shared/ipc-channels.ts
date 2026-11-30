@@ -16,8 +16,8 @@ export const IpcChannels = {
   PRINT_B64_PDF: 'print:b64-pdf',
   PRINT_GET_PRINTERS: 'print:get-printers',
 
-  // config domain
-  CONFIG_GET_SETTINGS: 'config:get-settings',
+  // settings domain
+  SETTINGS_GET: 'settings:get',
 
   // app-info domain
   APP_GET_VERSION: 'app:get-version',
